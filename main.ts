@@ -1,4 +1,11 @@
-// Draw the Cutest Puppy — a cartoon puppy drawn entirely with code.
+// Draw the Cutest Puppy — v2: peek-a-boo blanket composition.
+//
+// v2 changes over v1: the puppy peeks over a rose blanket with its paws
+// draped on the edge (a scene, not just a portrait); head and eyes bigger
+// so the face fills more of the frame; the caramel cap moved clear of the
+// right eye; the tail removed (it read as a blob in v1, a stick in the
+// first v2 draft); the bow seated on the head's edge instead of floating
+// above it.
 //
 // No image assets, no libraries: the picture is painted pixel by pixel
 // from signed-distance shapes (circles, ellipses, a heart, a bow) into an
@@ -152,73 +159,84 @@ function background(): void {
       paint(circleSdf(cx, cy, 15), dot, 0.35, 2.5);
     }
   }
-  // A soft mint rug the puppy sits on.
-  paint(ellipseSdf(512, 905, 400, 82), [178, 230, 199], 1, 3);
-  paint(ellipseSdf(512, 895, 330, 60), [198, 240, 214], 1, 3);
+  // A soft shadow where the blanket will sit, painted under everything.
+  paint(ellipseSdf(512, 960, 420, 60), [232, 170, 195], 0.45, 6);
 }
 
-// ---- Body first (head is painted over it later) ----
+// ---- Body first (the blanket covers its lower half later) ----
 
 function body(): void {
-  // Soft contact shadow so the puppy sits on the rug instead of floating.
-  paint(ellipseSdf(512, 878, 265, 40), [140, 190, 160], 0.5, 6);
-  // Wagging tail peeking out on the right, drawn as a tilted caramel oval.
-  paint(ellipseSdf(706, 690, 52, 118, -0.65), CARAMEL, 1);
-  paint(ellipseSdf(728, 622, 30, 46, -0.65), CARAMEL_DARK, 0.55);
-  // Plump little body.
-  paint(ellipseSdf(512, 735, 198, 158), CREAM, 1);
-  paint(ellipseSdf(512, 700, 150, 118), [255, 248, 236], 0.8);
+  // No tail: v1's tail read as a stray blob and a dangling tail reads as a
+  // stick — the blanket composition is cleaner without one.
+  // Plump little body, mostly tucked behind the blanket.
+  paint(ellipseSdf(512, 800, 198, 140), CREAM, 1);
+  paint(ellipseSdf(512, 760, 150, 105), [255, 248, 236], 0.8);
   // A caramel patch on the tummy side, for character.
-  paint(ellipseSdf(392, 760, 62, 88, 0.3), CREAM_SHADE, 0.9);
-  // Two front paws resting side by side, toes marked with soft lines.
+  paint(ellipseSdf(392, 790, 62, 80, 0.3), CREAM_SHADE, 0.9);
+}
+
+// ---- The peek-a-boo blanket, with paws draped over its top edge ----
+
+function blanket(): void {
+  paint(ellipseSdf(512, 1120, 580, 340), [255, 183, 205], 1, 3);
+  paint(ellipseSdf(512, 1130, 500, 300), [255, 205, 222], 1, 3);
+  // A little embroidered heart on the blanket.
+  paint(heartSdf(512, 940, 22), [255, 111, 161], 0.9, 2);
+  // Stitch dots along the top edge.
+  for (const cx of [300, 724]) {
+    paint(circleSdf(cx, 815, 5), [255, 255, 255], 0.7, 1.2);
+  }
+  // Two front paws draped over the blanket edge, toes marked.
   for (const cx of [415, 609]) {
-    paint(ellipseSdf(cx, 862, 66, 36), CREAM, 1);
-    paint(ellipseSdf(cx - 22, 850, 3.2, 13), CARAMEL, 0.5, 1.2);
-    paint(ellipseSdf(cx + 22, 850, 3.2, 13), CARAMEL, 0.5, 1.2);
+    paint(ellipseSdf(cx, 790, 78, 40), CREAM, 1);
+    paint(ellipseSdf(cx - 26, 778, 3.4, 14), CARAMEL, 0.5, 1.2);
+    paint(ellipseSdf(cx + 26, 778, 3.4, 14), CARAMEL, 0.5, 1.2);
   }
 }
 
 // ---- Head: big and round, ears flopping down both sides ----
 
 function head(): void {
-  // Ears first so the crown of the head overlaps their tops.
-  paint(ellipseSdf(296, 415, 80, 158, 0.42), CARAMEL, 1);
-  paint(ellipseSdf(728, 415, 80, 158, -0.42), CARAMEL, 1);
-  paint(ellipseSdf(302, 425, 44, 104, 0.42), CARAMEL_DARK, 0.6);
-  paint(ellipseSdf(722, 425, 44, 104, -0.42), CARAMEL_DARK, 0.6);
-  // The head itself, with a tiny cowlick tuft on top.
-  paint(circleSdf(478, 208, 34), CREAM, 1);
-  paint(circleSdf(540, 200, 28), CREAM, 1);
-  paint(circleSdf(512, 438, 238), CREAM, 1);
-  // A warm caramel cap over one eye side, classic puppy marking.
-  paint(ellipseSdf(636, 330, 120, 96, -0.35), CREAM_SHADE, 0.85);
+  // Ears first so the crown of the head overlaps their tops; longer and
+  // floppier than v1, the left one drooping a touch lower for asymmetry.
+  paint(ellipseSdf(292, 425, 80, 170, 0.5), CARAMEL, 1);
+  paint(ellipseSdf(728, 420, 80, 168, -0.46), CARAMEL, 1);
+  paint(ellipseSdf(298, 435, 44, 112, 0.5), CARAMEL_DARK, 0.6);
+  paint(ellipseSdf(722, 430, 44, 110, -0.46), CARAMEL_DARK, 0.6);
+  // The head itself, bigger than v1 so the face fills more of the frame,
+  // with a tiny cowlick tuft on top.
+  paint(circleSdf(478, 200, 34), CREAM, 1);
+  paint(circleSdf(540, 192, 28), CREAM, 1);
+  paint(circleSdf(512, 452, 252), CREAM, 1);
+  // A warm caramel cap over one side, kept high so it clears the eye.
+  paint(ellipseSdf(640, 310, 100, 82, -0.35), CREAM_SHADE, 0.85);
   // Pale brow dots above both eyes.
-  paint(ellipseSdf(408, 348, 32, 17, -0.15), [238, 186, 130], 0.95);
-  paint(ellipseSdf(616, 348, 32, 17, 0.15), [238, 186, 130], 0.95);
+  paint(ellipseSdf(400, 350, 32, 17, -0.15), [238, 186, 130], 0.95);
+  paint(ellipseSdf(624, 350, 32, 17, 0.15), [238, 186, 130], 0.95);
 }
 
 function face(): void {
   // Soft white muzzle.
-  paint(ellipseSdf(512, 548, 116, 82), WHITE, 1);
+  paint(ellipseSdf(512, 556, 122, 86), WHITE, 1);
   // Tongue peeking out, happy and a little silly.
-  paint(ellipseSdf(512, 596, 32, 44), [255, 138, 168], 1);
-  paint(ellipseSdf(512, 590, 3, 26), [232, 96, 132], 0.7, 1.2);
+  paint(ellipseSdf(512, 604, 34, 48), [255, 138, 168], 1);
+  paint(ellipseSdf(512, 598, 3, 28), [232, 96, 132], 0.7, 1.2);
   // Nose: dark cocoa, with a shine spot.
-  paint(ellipseSdf(512, 508, 36, 25), [74, 44, 40], 1);
-  paint(circleSdf(500, 499, 8), [255, 255, 255], 0.75, 1.2);
+  paint(ellipseSdf(512, 514, 38, 26), [74, 44, 40], 1);
+  paint(circleSdf(499, 504, 9), [255, 255, 255], 0.75, 1.2);
   // A small smile: two soft arcs under the nose.
-  paint(ellipseSdf(486, 540, 3.4, 12, 0.5), [120, 78, 60], 0.8, 1.2);
-  paint(ellipseSdf(538, 540, 3.4, 12, -0.5), [120, 78, 60], 0.8, 1.2);
-  // The eyes: oversized, glossy, with two highlights each.
-  for (const cx of [408, 616]) {
-    paint(circleSdf(cx, 428, 47), [52, 32, 26], 1);
-    paint(circleSdf(cx - 15, 412, 15), [255, 255, 255], 0.95, 1.4);
-    paint(circleSdf(cx + 13, 444, 7), [255, 255, 255], 0.8, 1.2);
-    paint(ellipseSdf(cx, 389, 40, 10), [120, 78, 60], 0.55, 1.6); // lid line
+  paint(ellipseSdf(485, 548, 3.4, 12, 0.5), [120, 78, 60], 0.8, 1.2);
+  paint(ellipseSdf(539, 548, 3.4, 12, -0.5), [120, 78, 60], 0.8, 1.2);
+  // The eyes: bigger and glossier than v1, with two highlights each.
+  for (const cx of [400, 624]) {
+    paint(circleSdf(cx, 436, 55), [52, 32, 26], 1);
+    paint(circleSdf(cx - 17, 418, 18), [255, 255, 255], 0.95, 1.4);
+    paint(circleSdf(cx + 15, 454, 9), [255, 255, 255], 0.8, 1.2);
+    paint(ellipseSdf(cx, 394, 46, 11), [120, 78, 60], 0.55, 1.6); // lid line
   }
-  // Rosy blush on both cheeks.
-  paint(ellipseSdf(322, 528, 44, 23, -0.2), [255, 150, 175], 0.55, 4);
-  paint(ellipseSdf(702, 528, 44, 23, 0.2), [255, 150, 175], 0.55, 4);
+  // Rosy blush on both cheeks, a touch warmer than v1.
+  paint(ellipseSdf(318, 534, 50, 25, -0.2), [255, 150, 175], 0.65, 4);
+  paint(ellipseSdf(706, 534, 50, 25, 0.2), [255, 150, 175], 0.65, 4);
 }
 
 // ---- The pink bow, perched by the right ear ----
@@ -226,11 +244,11 @@ function face(): void {
 function bow(): void {
   const pink: Rgb = [255, 111, 161];
   const deep: Rgb = [236, 72, 130];
-  paint(ellipseSdf(664, 218, 52, 34, 0.6), pink, 1);
-  paint(ellipseSdf(756, 218, 52, 34, -0.6), pink, 1);
-  paint(ellipseSdf(664, 218, 52, 34, 0.6), deep, 0.35);
-  paint(circleSdf(710, 222, 21), deep, 1);
-  paint(circleSdf(704, 215, 7), [255, 255, 255], 0.65, 1.2);
+  paint(ellipseSdf(660, 250, 52, 34, 0.6), pink, 1);
+  paint(ellipseSdf(748, 250, 52, 34, -0.6), pink, 1);
+  paint(ellipseSdf(660, 250, 52, 34, 0.6), deep, 0.35);
+  paint(circleSdf(704, 254, 21), deep, 1);
+  paint(circleSdf(698, 247, 7), [255, 255, 255], 0.65, 1.2);
 }
 
 // ---- Floating hearts and sparkles around the puppy ----
@@ -267,6 +285,7 @@ function verify(path: string): void {
 function main(): void {
   background();
   body();
+  blanket();
   head();
   face();
   bow();
